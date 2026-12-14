@@ -9,8 +9,10 @@ int main()
     SetTargetFPS(60);
 
     Player player(80.0f, 80.0f);
+    player.LoadSprite("player.png");
     player.SetSpeed(300.0f);
     Player player2(200.0f, 200.0f);
+    player2.LoadSprite("player.png");
     player2.SetSpeed(150.0f);
 
     while (!WindowShouldClose())
@@ -26,6 +28,9 @@ int main()
 
         EndDrawing();
     }
+
+    player.UnloadSprite();
+    player2.UnloadSprite();
 
     CloseWindow();
     return 0;
