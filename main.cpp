@@ -1,6 +1,7 @@
 #include "vendor/raylib/raylib.h"
 #include <cmath>
 #include "player.hpp"
+#include "enemy.hpp"
 
 
 int main()
@@ -11,26 +12,29 @@ int main()
     Player player(80.0f, 80.0f);
     player.LoadSprite("player.png");
     player.SetSpeed(300.0f);
-    Player player2(200.0f, 200.0f);
-    player2.LoadSprite("player.png");
-    player2.SetSpeed(150.0f);
+
+    Enemy enemy1(240.0f,240.0f);
+    enemy1.SetSpeed(10.0f);
+    enemy1.LoadSprite("enemy.png");
 
     while (!WindowShouldClose())
     {
         player.Update(GetFrameTime());
-        player2.Update(GetFrameTime());
+        enemy1.Update(GetFrameTime());
+        player.CheckCollisionWith(enemy1.GetBounds());
+        enemy1.CheckCollisionWith(player.GetBounds());
 
         BeginDrawing();
         ClearBackground(Color{24, 28, 38, 255});
 
         player.Draw();
-        player2.Draw();
+        enemy1.Draw();
 
         EndDrawing();
     }
 
     player.UnloadSprite();
-    player2.UnloadSprite();
+    enemy1.UnloadSprite();
 
     CloseWindow();
     return 0;
